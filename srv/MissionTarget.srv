@@ -1,0 +1,8 @@
+# Service for Auto Mode to fetch new random targets
+
+bool request_new_mission     # True = Give me a new target
+
+---
+bool valid_mission           # Is the target reachable?
+geometry_msgs/Point target   # The generated target position
+string message               # Debug info

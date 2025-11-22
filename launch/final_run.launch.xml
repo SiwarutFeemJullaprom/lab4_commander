@@ -1,0 +1,13 @@
+<launch>
+    <let name="urdf_path" value="$(find-pkg-share lab4_commander)/urdf/smart_arm.xacro"/>
+
+    <node pkg="robot_state_publisher" exec="robot_state_publisher" output="screen">
+        <param name="robot_description" value="$(command 'xacro $(var urdf_path)')"/>
+    </node>
+
+    <node pkg="rviz2" exec="rviz2" name="rviz2" output="screen"/>
+
+    <node pkg="lab4_commander" exec="arm_manager_node.py" name="arm_manager" output="screen"/>
+
+    <node pkg="lab4_commander" exec="mission_generator_node.py" name="mission_generator" output="screen"/>
+</launch>

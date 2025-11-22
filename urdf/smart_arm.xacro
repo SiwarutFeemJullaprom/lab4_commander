@@ -1,0 +1,90 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="smart_arm">
+
+    <xacro:property name="L1" value="0.2"/>     <xacro:property name="OY" value="-0.12"/>   <xacro:property name="L2" value="0.25"/>    <xacro:property name="L3" value="0.28"/>    <xacro:property name="rad" value="0.04"/>
+
+    <material name="grey"><color rgba="0.2 0.2 0.2 1.0"/></material>
+    <material name="red"><color rgba="0.8 0.0 0.0 1.0"/></material>
+    <material name="green"><color rgba="0.0 0.8 0.0 1.0"/></material>
+    <material name="blue"><color rgba="0.0 0.0 0.8 1.0"/></material>
+
+    <link name="link_0">
+        <visual>
+            <origin xyz="0 0 ${L1/2}" rpy="0 0 0"/>
+            <geometry>
+                <cylinder length="${L1}" radius="0.06"/>
+            </geometry>
+            <material name="grey"/>
+        </visual>
+    </link>
+
+    <joint name="joint_1" type="revolute">
+        <parent link="link_0"/>
+        <child link="link_1"/>
+        <origin xyz="0 0 ${L1}" rpy="0 0 0"/>
+        <axis xyz="0 0 1"/>
+        <limit lower="-3.14" upper="3.14" effort="100" velocity="1.0"/>
+    </joint>
+
+    <link name="link_1">
+        <visual>
+            <origin xyz="0 ${OY/2} 0" rpy="0 0 0"/>
+            <geometry>
+                <box size="0.08 ${-OY} 0.08"/>
+            </geometry>
+            <material name="red"/>
+        </visual>
+    </link>
+
+    <joint name="joint_2" type="revolute">
+        <parent link="link_1"/>
+        <child link="link_2"/>
+        <origin xyz="0 ${OY} 0" rpy="0 0 0"/>
+        <axis xyz="1 0 0"/> 
+        <limit lower="-3.14" upper="3.14" effort="100" velocity="1.0"/>
+    </joint>
+
+    <link name="link_2">
+        <visual>
+            <origin xyz="0 0 ${L2/2}" rpy="0 0 0"/>
+            <geometry>
+                <cylinder length="${L2}" radius="${rad}"/>
+            </geometry>
+            <material name="green"/>
+        </visual>
+    </link>
+
+    <joint name="joint_3" type="revolute">
+        <parent link="link_2"/>
+        <child link="link_3"/>
+        <origin xyz="0 0 ${L2}" rpy="0 0 0"/>
+        <axis xyz="1 0 0"/>
+        <limit lower="-3.14" upper="3.14" effort="100" velocity="1.0"/>
+    </joint>
+
+    <link name="link_3">
+        <visual>
+            <origin xyz="0 0 ${L3/2}" rpy="0 0 0"/>
+            <geometry>
+                <cylinder length="${L3}" radius="${rad}"/>
+            </geometry>
+            <material name="blue"/>
+        </visual>
+    </link>
+
+    <joint name="ee_fixed" type="fixed">
+        <parent link="link_3"/>
+        <child link="end_effector"/>
+        <origin xyz="0 0 ${L3}" rpy="0 0 0"/>
+    </joint>
+
+    <link name="end_effector">
+        <visual>
+            <geometry>
+                <sphere radius="0.03"/>
+            </geometry>
+            <material name="red"/>
+        </visual>
+    </link>
+
+</robot>

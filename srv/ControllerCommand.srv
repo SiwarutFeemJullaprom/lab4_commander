@@ -1,0 +1,8 @@
+# Service for centralized robot control
+
+string command_mode          # Desired mode: "IPK", "TELEOP", "AUTO", "RESET"
+geometry_msgs/Point target   # Target position (x,y,z) for IPK mode
+
+---
+bool success                 # Result status
+string message               # Feedback message
